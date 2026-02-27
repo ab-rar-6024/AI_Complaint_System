@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Complaint Understanding System</title>
+    <style>
+        body { font-family: Arial; padding: 40px; background-color: #f4f4f4; }
+        textarea { width: 400px; height: 100px; }
+        button { padding: 10px; }
+        .result { margin-top: 20px; background: white; padding: 15px; }
+    </style>
+</head>
+<body>
+
+<h2>AI Complaint Understanding System</h2>
+
+<form action="/predict" method="post">
+    <textarea name="complaint" placeholder="Enter complaint here..." required></textarea><br><br>
+    <button type="submit">Analyze Complaint</button>
+</form>
+
+{% if category %}
+<div class="result">
+    <h3>Analysis Result:</h3>
+    <p><b>Complaint:</b> {{ complaint }}</p>
+    <p><b>Location:</b> {{ location }}</p>
+    <p><b>Issue Category:</b> {{ category }}</p>
+    <p><b>Urgency Level:</b> {{ urgency }}</p>
+</div>
+{% endif %}
+
+</body>
+</html>
